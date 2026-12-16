@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive Data Structure Visualizer Studio built with HTML, CSS and JavaScript.">
+  <title>DS Studio — Data Structure Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="DS Studio home">
+        <span class="brand-mark">D<span>S</span></span>
+        <span><b>DS Studio</b><small>ALGORITHM LAB</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Data structures">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◈</span> Overview</button>
+        <button class="nav-item" data-view="array"><span class="nav-icon">▥</span> Array</button>
+        <button class="nav-item" data-view="linked"><span class="nav-icon">↗</span> Linked List</button>
+        <button class="nav-item" data-view="stack"><span class="nav-icon">▤</span> Stack</button>
+        <button class="nav-item" data-view="queue"><span class="nav-icon">⇥</span> Queue</button>
+        <button class="nav-item" data-view="tree"><span class="nav-icon">⑂</span> Binary Search Tree</button>
+        <button class="nav-item" data-view="heap"><span class="nav-icon">⌑</span> Min Heap</button>
+        <button class="nav-item" data-view="hash"><span class="nav-icon">#</span> Hash Table</button>
+        <button class="nav-item" data-view="graph"><span class="nav-icon">⌘</span> Graph</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><span class="tip-spark">✦</span><b>Learning tip</b><p>Try one operation at a time and watch how the structure changes.</p></div>
+        <div class="sidebar-foot">BUILT FOR CURIOUS MINDS <span>v1.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Overview</b></div>
+        <div class="top-actions"><span class="status-dot"></span><span class="status-text">LOCAL SESSION</span><button class="icon-btn" id="resetAll" title="Reset current structure">↻</button></div>
+      </header>
+
+      <section class="page-heading">
+        <div><div class="eyebrow">INTERACTIVE LEARNING ENVIRONMENT</div><h1 id="pageTitle">Explore data structures<span>.</span></h1><p id="pageSubtitle">Understand how data is organized, stored, and processed through hands-on visualizations.</p></div>
+        <div class="heading-chip"><span>✦</span> Learn by doing</div>
+      </section>
+
+      <section id="overviewView" class="view active">
+        <div class="welcome-card">
+          <div class="welcome-copy"><div class="eyebrow">YOUR ALGORITHM PLAYGROUND</div><h2>Make abstract concepts<br>feel <em>real.</em></h2><p>Choose a structure, perform operations, and follow every step as it happens.</p><button class="primary-btn" data-go="array">Start exploring <span>→</span></button></div>
+          <div class="welcome-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="art-node n1">A</div><div class="art-node n2">B</div><div class="art-node n3">C</div><div class="art-node n4">D</div><div class="art-line l1"></div><div class="art-line l2"></div><div class="art-line l3"></div><div class="art-core">DS</div></div>
+        </div>
+        <div class="section-row"><div><div class="eyebrow">THE TOOLKIT</div><h2>Choose a data structure</h2></div><span class="muted">8 interactive modules</span></div>
+        <div class="structure-grid">
+          <button class="structure-card" data-go="array"><span class="card-icon violet">▥</span><b>Array</b><p>Contiguous elements and indexed access.</p><small>O(1) ACCESS</small></button>
+          <button class="structure-card" data-go="linked"><span class="card-icon cyan">↗</span><b>Linked List</b><p>Nodes connected through references.</p><small>O(1) INSERT*</small></button>
+          <button class="structure-card" data-go="stack"><span class="card-icon orange">▤</span><b>Stack</b><p>Last in, first out (LIFO).</p><small>O(1) PUSH / POP</small></button>
+          <button class="structure-card" data-go="queue"><span class="card-icon green">⇥</span><b>Queue</b><p>First in, first out (FIFO).</p><small>O(1) ENQUEUE</small></button>
+          <button class="structure-card" data-go="tree"><span class="card-icon pink">⑂</span><b>Binary Search Tree</b><p>Ordered hierarchical searching.</p><small>O(log n)* SEARCH</small></button>
+          <button class="structure-card" data-go="heap"><span class="card-icon yellow">⌑</span><b>Min Heap</b><p>Priority-based tree structure.</p><small>O(log n) INSERT</small></button>
+          <button class="structure-card" data-go="hash"><span class="card-icon blue">#</span><b>Hash Table</b><p>Key-value lookup with hashing.</p><small>O(1)* LOOKUP</small></button>
+          <button class="structure-card" data-go="graph"><span class="card-icon teal">⌘</span><b>Graph</b><p>Vertices, edges, and traversal.</p><small>O(V + E) BFS</small></button>
+        </div>
+        <div class="footnote">*Average or typical complexity; actual performance depends on the operation and structure shape.</div>
+      </section>
+
+      <section id="labView" class="view">
+        <div class="lab-layout">
+          <div class="lab-main">
+            <div class="panel visual-panel">
+              <div class="panel-head"><div><div class="eyebrow">LIVE VISUALIZATION</div><h2 id="visualTitle">Array workspace</h2></div><span class="live-pill"><i></i> LIVE</span></div>
+              <div class="visual-stage" id="visualStage"><div class="empty-state">Choose an operation to begin.</div></div>
+              <div class="playback">
+                <div class="playback-left"><button class="play-btn" id="playBtn" title="Play steps">▶</button><button class="small-control" id="prevBtn" title="Previous step">←</button><button class="small-control" id="nextBtn" title="Next step">→</button><span id="stepLabel">Step 0 / 0</span></div>
+                <div class="speed-control"><label for="speed">SPEED</label><select id="speed"><option value="1200">0.5×</option><option value="700" selected>1×</option><option value="300">2×</option></select></div>
+              </div>
+              <div class="progress-track"><div id="progressBar"></div></div>
+            </div>
+            <div class="panel operation-panel">
+              <div class="panel-head"><div><div class="eyebrow">CONTROL CENTER</div><h2>Operations</h2></div><button class="text-btn" id="randomizeBtn">↻ Randomize</button></div>
+              <div id="operationControls" class="operation-controls"></div>
+            </div>
+          </div>
+          <aside class="lab-side">
+            <div class="panel info-panel"><div class="eyebrow">STRUCTURE INFO</div><h3 id="infoTitle">Array</h3><p id="infoDescription">A collection of elements stored in indexed positions.</p><div class="complexity-list" id="complexityList"></div></div>
+            <div class="panel log-panel"><div class="panel-head"><div><div class="eyebrow">EXECUTION TRACE</div><h3>Step log</h3></div><button class="text-btn" id="clearLog">Clear</button></div><div id="stepLog" class="step-log"><div class="log-empty">Operations will appear here.</div></div></div>
+            <div class="panel stats-panel"><div class="eyebrow">SESSION STATS</div><div class="stat-row"><span>Operations</span><b id="operationCount">0</b></div><div class="stat-row"><span>Current size</span><b id="structureSize">0</b></div><div class="stat-row"><span>Last action</span><b id="lastAction">—</b></div></div>
+          </aside>
+        </div>
+      </section>
+      <footer class="main-footer"><span>DS STUDIO <b>•</b> DATA STRUCTURE VISUALIZER</span><span>Made for learning · Runs locally in your browser</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
